@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đăng ký SICT AI Launchpad 2027</title>
+<meta name="description" content="Đăng ký miễn phí chương trình SICT AI Launchpad 2027 dành cho sinh viên năm cuối Trường CNTT&TT, Đại học Công nghiệp Hà Nội.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+  :root {
+    /* Bảng màu theo website Trường CNTT&TT (sict.haui.edu.vn) và logo HaUI */
+    --navy:#0A3A70; --night:#083970; --cream:#F3F4F8; --card:#FFFFFF; --line:#DDE2EA; --rust:#C41E2E; --orange:#FFCC4E;
+    --accent:#FFCC4E; --onaccent:#062B55; --blue:#0D4E96; --ink:#0A3A70; --body:#333333; --muted:#5E6673; --soft:#C8CCCC; --ok:#0F6B4F; --red:#DE2737;
+  }
+  * { box-sizing:border-box }
+  html, body { margin:0; padding:0 }
+  body { font-family:'Be Vietnam Pro', system-ui, sans-serif; background:var(--cream); color:var(--ink); font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased }
+  a { color:var(--blue) }
+  .mono { font-family:'JetBrains Mono', ui-monospace, monospace }
+
+  /* Đầu trang */
+  .hero { background:var(--night); color:#fff; padding:28px 20px 56px }
+  .back { display:inline-flex; align-items:center; gap:8px; min-height:44px; margin:0 0 18px; color:#C9DAF0; text-decoration:none; font-size:14px; font-weight:500 }
+  .back:hover { color:#fff }
+  .brand-star { color:var(--orange) }
+  .hero-logo { height:38px; width:auto; display:block; margin:0 0 22px }
+  @media (max-width:420px) { .hero-logo { height:32px } }
+  .wrap { max-width:760px; margin:0 auto }
+  .eyebrow { font-family:'JetBrains Mono', monospace; font-weight:600; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--orange); margin:0 0 20px }
+  .bar { width:56px; height:4px; border-radius:3px; background:var(--accent); margin:0 0 18px }
+  .hero h1 { font-family:'Be Vietnam Pro', system-ui, sans-serif; font-size:clamp(32px, 6vw, 50px); line-height:1.08; font-weight:600; letter-spacing:-.02em; margin:0 0 14px; color:#fff }
+  .hero h1 em { font-style:normal; color:var(--orange) }
+  .hero p.sub { font-family:'Be Vietnam Pro', system-ui, sans-serif; font-style:normal; font-size:19px; color:#C9DAF0; margin:0 0 22px; max-width:600px }
+  .facts { display:flex; flex-wrap:wrap; gap:10px; margin:0; padding:0; list-style:none }
+  .facts li { border:1px solid rgba(255,255,255,.22); border-radius:999px; padding:6px 14px; font-size:14px; color:#EEF4FC }
+  .facts li b { color:var(--orange) }
+  .count { margin:18px 0 0; font-size:14px; color:#A9C2E4 }
+
+  main { padding:0 16px 64px }
+  .stack { max-width:760px; margin:-28px auto 0; display:flex; flex-direction:column; gap:16px }
+
+  /* Thẻ phần */
+  .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:22px 20px; box-shadow:0 1px 2px rgba(8,57,112,.05) }
+  .card[aria-disabled="true"] { opacity:.45; pointer-events:none }
+  .step { display:flex; gap:14px; align-items:baseline; margin:0 0 6px }
+  .step .n { font-family:'JetBrains Mono', monospace; font-weight:600; font-size:15px; color:var(--rust) }
+  .step h2 { font-family:'Be Vietnam Pro', system-ui, sans-serif; font-size:22px; font-weight:600; line-height:1.25; margin:0; color:var(--navy) }
+  .hint { font-size:14px; color:var(--muted); margin:0 0 16px }
+
+  /* Đăng nhập */
+  .signin { display:flex; flex-direction:column; gap:14px }
+  .why { background:var(--cream); border-left:3px solid var(--accent); border-radius:0 8px 8px 0; padding:12px 14px; font-size:14px; color:var(--body) }
+  .who { display:none; flex-wrap:wrap; align-items:center; gap:14px; border:1.5px solid var(--ok); border-radius:12px; padding:12px 14px; background:#F1F7F3 }
+  .who.on { display:flex }
+  .who img { width:44px; height:44px; border-radius:50% }
+  .who .nm { font-weight:700; color:var(--navy) }
+  .who .em { font-family:'JetBrains Mono', monospace; font-size:14px; color:var(--ink); word-break:break-all }
+  .who .tick { color:var(--ok); font-weight:700; font-size:13px }
+  .who button { margin-left:auto }
+  .alert { display:none; border-radius:10px; padding:12px 14px; font-size:15px }
+  .alert.on { display:block }
+  .alert.err { background:#FBE6DC; color:#8A2F10; border:1px solid #F0B9A1 }
+  .alert.info { background:#E4ECF8; color:#1F4374; border:1px solid #B9CBE8 }
+
+  /* Trường nhập */
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px }
+  @media (max-width:560px) { .grid { grid-template-columns:1fr } }
+  .field { display:flex; flex-direction:column; gap:6px }
+  .field.full { grid-column:1 / -1 }
+  label.l, legend.l { font-weight:600; font-size:15px; color:var(--navy); padding:0 }
+  .opt { font-weight:400; color:var(--muted); font-size:13px }
+  .req { color:var(--rust) }
+  input[type=text], input[type=url], select, textarea {
+    font:inherit; color:var(--ink); background:#fff; border:1.5px solid var(--line); border-radius:10px; padding:11px 12px; width:100%
+  }
+  textarea { min-height:84px; resize:vertical }
+  input:focus, select:focus, textarea:focus { outline:none; border-color:var(--blue); box-shadow:0 0 0 3px rgba(13,78,150,.15) }
+  input[readonly] { background:#F1F7F3; border-color:#BFD9C8; font-family:'JetBrains Mono', monospace; font-size:14px }
+  fieldset { border:0; margin:0; padding:0; min-width:0 }
+
+  /* Lựa chọn dạng thẻ */
+  .choices { display:grid; gap:10px; margin-top:6px }
+  .choices.two { grid-template-columns:1fr 1fr }
+  @media (max-width:560px) { .choices.two { grid-template-columns:1fr } }
+  .choice { position:relative; display:flex; gap:12px; align-items:flex-start; border:1.5px solid var(--line); border-radius:12px; padding:12px 14px; background:#fff; cursor:pointer; transition:border-color .15s, background .15s }
+  .choice input { position:absolute; opacity:0; pointer-events:none }
+  .choice .box { flex:none; width:20px; height:20px; margin-top:2px; border:2px solid var(--soft); background:#fff }
+  .choice input[type=radio] + .box { border-radius:50% }
+  .choice input[type=checkbox] + .box { border-radius:5px }
+  .choice .t b { display:block; color:var(--navy); font-size:15px }
+  .choice .t span { display:block; color:var(--muted); font-size:14px }
+  .choice:hover { border-color:var(--soft) }
+  .choice:has(input:checked) { border-color:var(--blue); background:#EAF1FA }
+  .choice input:checked + .box { border-color:var(--blue); background:var(--blue); box-shadow:inset 0 0 0 3px #fff }
+  .choice input:focus-visible + .box { outline:3px solid rgba(13,78,150,.35); outline-offset:2px }
+  .choice.dim { opacity:.45 }
+  .counter { font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--blue); margin-top:8px }
+
+  /* Gửi */
+  .submit { display:flex; flex-direction:column; gap:14px }
+  .btn { font:inherit; font-weight:600; font-size:17px; border:0; border-radius:999px; padding:16px 24px; cursor:pointer; background:var(--accent); color:var(--onaccent); box-shadow:0 12px 30px rgba(6,43,85,.30); transition:filter .15s }
+  .btn:hover { filter:brightness(1.08) }
+  .btn:disabled { background:var(--soft); cursor:not-allowed }
+  .btn.ghost { background:transparent; color:var(--navy); border:1.5px solid var(--soft); font-size:14px; padding:8px 14px; font-weight:600; box-shadow:none }
+  .fine { font-size:13px; color:var(--muted); margin:0 }
+
+  /* Màn hình hoàn tất */
+  .done { display:none; text-align:left }
+  .done.on { display:block }
+  .done .big { font-family:'Be Vietnam Pro', system-ui, sans-serif; font-size:30px; font-weight:600; color:var(--navy); line-height:1.2; margin:6px 0 10px }
+  .done ul { padding-left:20px; margin:8px 0 0 } .done li { margin:4px 0 }
+  .done .kick { margin:16px 0 18px; padding:16px 18px; border-radius:14px; background:#EAF1FA; border:1px solid #DDE2EA }
+  .done .kick-h { font-weight:600; color:var(--navy); margin:0 0 8px }
+  .done .kick ol { padding-left:20px; margin:0 } .done .kick li { margin:6px 0 }
+  .done .kick a:not([href]) { color:inherit; text-decoration:none }
+  .done .kick-f { font-size:14px; color:var(--muted); margin:10px 0 0 }
+  .demo-flag { display:none; position:sticky; top:0; z-index:5; background:var(--accent); color:var(--onaccent); text-align:center; font-size:13px; font-weight:600; padding:6px 10px }
+  .demo-flag.on { display:block }
+  footer { text-align:center; font-size:13px; color:var(--muted); padding:0 16px 40px }
+
+  /* Lớp theme SICT */
+  .hero { position:relative; background:linear-gradient(135deg,var(--night) 0%,var(--blue) 65%,#1767BE 100%); border-top:4px solid transparent; border-image:linear-gradient(90deg,var(--blue) 0 76%,var(--red) 76% 88%,var(--orange) 88% 100%) 1 }
+  .hero::before { content:""; position:absolute; inset:0; pointer-events:none; background-image:radial-gradient(rgba(255,255,255,.10) 1px,transparent 1.3px); background-size:24px 24px; -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 60%); mask-image:linear-gradient(90deg,transparent 0,#000 60%) }
+  .hero .wrap { position:relative }
+  .hero h1 { font-weight:800; letter-spacing:-.025em }
+  .hero p.sub { font-weight:400 }
+  .step h2, .done .big { font-weight:700 }
+  .card { border-top:3px solid var(--blue) }
+  .why { border-left-color:var(--blue) }
+  .demo-flag { background:var(--orange) }
+  .stack { position:relative; z-index:1 }
+</style>
+</head>
+<body>
+<div class="demo-flag" id="demoFlag">Chế độ xem thử: chưa cấu hình đăng nhập Google, dữ liệu sẽ không được gửi đi</div>
+
+<header class="hero">
+  <div class="wrap">
+    <a href="index.html" class="back">← Giới thiệu chương trình</a>
+    <img src="logo-ngang-trang.svg" alt="Trường Công nghệ Thông tin và Truyền thông, Đại học Công nghiệp Hà Nội" class="hero-logo">
+    <h1><span class="brand-star" aria-hidden="true">✦</span> Đăng ký <em>SICT AI Launchpad 2027</em></h1>
+    <p class="sub">Bệ phóng nghề nghiệp thời AI. Năm 2027, bạn không cạnh tranh với AI. Bạn cạnh tranh với người dùng AI giỏi hơn bạn.</p>
+    <ul class="facts">
+      <li><b>Miễn phí</b> cho sinh viên năm cuối</li>
+      <li>Đăng ký <b>5 phút</b></li>
+      <li>AI Talk cùng chuyên gia <b>VCCorp</b></li>
+    </ul>
+    <p class="count" id="count" hidden></p>
+  </div>
+</header>
+
+<main>
+  <div class="stack">
+
+    <!-- 01 · Đăng nhập Google -->
+    <section class="card" id="secLogin" aria-labelledby="h1">
+      <div class="step"><span class="n">01</span><h2 id="h1">Xác thực Gmail của bạn</h2></div>
+      <p class="hint">Bạn đăng nhập bằng Google để chương trình biết chắc Gmail này là của bạn và đang hoạt động.</p>
+      <div class="signin">
+        <div class="alert info" id="inApp">
+          <b>Bạn đang mở trang trong Zalo, Facebook hoặc ứng dụng khác.</b> Google không cho đăng nhập ở đây. Bấm nút ⋯ ở góc màn hình, chọn <b>Mở bằng trình duyệt</b> (Chrome hoặc Safari), hoặc sao chép link rồi dán vào trình duyệt.
+          <div style="margin-top:10px"><button type="button" class="btn ghost" id="copyLink">Sao chép link trang</button></div>
+        </div>
+        <div class="why">Gmail này sẽ dùng để gửi lịch học, hình thức học (trực tiếp hoặc online), tài liệu và giấy chứng nhận. Hãy dùng tài khoản bạn mở hằng ngày.</div>
+        <div id="gbtn"></div>
+        <button type="button" class="btn ghost" id="demoLogin" hidden>Giả lập đăng nhập (xem thử)</button>
+        <div class="who" id="who" aria-live="polite">
+          <img id="whoPic" alt="" referrerpolicy="no-referrer">
+          <div>
+            <div class="nm" id="whoName"></div>
+            <div class="em" id="whoEmail"></div>
+            <div class="tick">✓ Đã xác thực bởi Google</div>
+          </div>
+          <button type="button" class="btn ghost" id="switchAcc">Đổi tài khoản</button>
+        </div>
+        <div class="alert err" id="loginErr" role="alert"></div>
+      </div>
+    </section>
+
+    <form id="form" novalidate>
+      <div class="stack" style="margin:0">
+
+        <!-- 02 · Bạn là ai -->
+        <section class="card" id="secForm" aria-disabled="true" aria-labelledby="h2">
+          <div class="step"><span class="n">02</span><h2 id="h2">Bạn là ai?</h2></div>
+          <p class="hint">Thông tin để nhà trường điểm danh và cấp giấy chứng nhận.</p>
+          <div class="grid">
+            <div class="field full">
+              <label class="l" for="email">Gmail đã xác thực</label>
+              <input type="text" id="email" readonly tabindex="-1" placeholder="Đăng nhập Google ở bước 01">
+            </div>
+            <div class="field full">
+              <label class="l" for="hoTen">Họ và tên <span class="req">*</span></label>
+              <input type="text" id="hoTen" name="hoTen" autocomplete="name" maxlength="80" required>
+            </div>
+            <div class="field">
+              <label class="l" for="maSV">Mã sinh viên <span class="req">*</span></label>
+              <input type="text" id="maSV" name="maSV" inputmode="numeric" maxlength="15" required>
+            </div>
+            <div class="field">
+              <label class="l" for="lop">Lớp <span class="req">*</span></label>
+              <input type="text" id="lop" name="lop" maxlength="40" placeholder="Ví dụ: 2023DHCNTT01" required>
+            </div>
+            <div class="field full">
+              <label class="l" for="khoa">Khoa <span class="req">*</span></label>
+              <select id="khoa" name="khoa" required>
+                <option value="">Chọn khoa</option>
+                <option>Công nghệ thông tin</option>
+                <option>Công nghệ phần mềm</option>
+                <option>Khoa học máy tính</option>
+                <option>Mạng máy tính và Truyền thông</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 · Mức dùng AI -->
+        <section class="card" aria-disabled="true" aria-labelledby="h3">
+          <fieldset>
+            <div class="step"><span class="n">03</span><h2 id="h3">Bạn đang dùng AI ở mức nào? <span class="req">*</span></h2></div>
+            <p class="hint">Không có đáp án đúng sai. Ban tổ chức dựa vào đây để chọn ví dụ và bài thực hành vừa sức.</p>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="mucAI" value="Mức 1 · Khởi động" required><span class="box"></span><span class="t"><b>Mức 1 · Khởi động</b><span>Chưa dùng, hoặc thỉnh thoảng hỏi đáp khi cần</span></span></label>
+              <label class="choice"><input type="radio" name="mucAI" value="Mức 2 · Học tập"><span class="box"></span><span class="t"><b>Mức 2 · Học tập</b><span>Dùng AI hỗ trợ học tập và tìm hiểu cái mới</span></span></label>
+              <label class="choice"><input type="radio" name="mucAI" value="Mức 3 · Làm việc"><span class="box"></span><span class="t"><b>Mức 3 · Làm việc</b><span>Dùng AI hiệu quả trong việc chuyên môn: code, test, phân tích dữ liệu, viết yêu cầu</span></span></label>
+              <label class="choice"><input type="radio" name="mucAI" value="Mức 4 · Sản phẩm"><span class="box"></span><span class="t"><b>Mức 4 · Sản phẩm</b><span>Dùng AI xuyên suốt một sản phẩm hoặc dự án: nghiên cứu, phân tích, làm, kiểm thử, ra mắt</span></span></label>
+            </div>
+          </fieldset>
+          <div class="grid" style="margin-top:16px">
+            <div class="field full">
+              <label class="l" for="link">Link GitHub, sản phẩm, dashboard, tài liệu hoặc bài viết <span class="opt">(không bắt buộc)</span></label>
+              <input type="url" id="link" name="link" maxlength="300" placeholder="https://">
+            </div>
+            <div class="field full">
+              <label class="l" for="viecGanNhat">2–3 câu về việc gần nhất bạn làm cùng AI <span class="opt">(không bắt buộc)</span></label>
+              <textarea id="viecGanNhat" name="viecGanNhat" maxlength="600"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04 · Dự định -->
+        <section class="card" aria-disabled="true" aria-labelledby="h4">
+          <fieldset>
+            <div class="step"><span class="n">04</span><h2 id="h4">Bạn dự định làm gì sau khi ra trường? <span class="req">*</span></h2></div>
+            <p class="hint">Chọn một vị trí bạn muốn ứng tuyển nhất.</p>
+            <div class="choices two" id="viTriList"></div>
+          </fieldset>
+          <div class="grid" style="margin-top:14px">
+            <div class="field full" id="viTriKhacWrap" hidden>
+              <label class="l" for="viTriKhac">Vị trí khác <span class="req">*</span></label>
+              <input type="text" id="viTriKhac" name="viTriKhac" maxlength="80">
+            </div>
+            <div class="field full">
+              <label class="l" for="congTy">Công ty bạn đang nhắm tới <span class="opt">(không bắt buộc)</span></label>
+              <input type="text" id="congTy" name="congTy" maxlength="120">
+            </div>
+          </div>
+        </section>
+
+        <!-- 05 · Hỗ trợ -->
+        <section class="card" aria-disabled="true" aria-labelledby="h5">
+          <fieldset>
+            <div class="step"><span class="n">05</span><h2 id="h5">Bạn cần hỗ trợ gì nhất? <span class="req">*</span></h2></div>
+            <p class="hint">Chọn tối đa 3.</p>
+            <div class="choices" id="hoTroList"></div>
+            <p class="counter" id="hoTroCount">Đã chọn 0/3</p>
+          </fieldset>
+          <div class="field" style="margin-top:12px">
+            <label class="l" for="moTa">Mô tả thêm nhu cầu của bạn <span class="opt">(không bắt buộc)</span></label>
+            <textarea id="moTa" name="moTa" maxlength="600"></textarea>
+          </div>
+        </section>
+
+        <!-- 06 · Bình chọn chủ đề -->
+        <section class="card" aria-disabled="true" aria-labelledby="h6">
+          <fieldset>
+            <div class="step"><span class="n">06</span><h2 id="h6">Bình chọn chủ đề AI Talk bạn muốn nghe nhất <span class="req">*</span></h2></div>
+            <p class="hint">Chọn đúng 3 trong 6 chủ đề. Chương trình có 3 buổi; 3 chủ đề được tổ chức sẽ dựa trên bình chọn của các bạn.</p>
+            <div class="choices" id="chuDeList"></div>
+            <p class="counter" id="chuDeCount">Đã chọn 0/3</p>
+          </fieldset>
+        </section>
+
+        <!-- 07 · Thiết bị học -->
+        <section class="card" aria-disabled="true" aria-labelledby="h7">
+          <fieldset>
+            <div class="step"><span class="n">07</span><h2 id="h7">Thiết bị học <span class="req">*</span></h2></div>
+            <p class="hint">Các buổi có phần thực hành trên máy. Bạn sẽ dùng thiết bị nào?</p>
+            <div class="choices" id="thietBiList"></div>
+          </fieldset>
+          <div class="choices" style="margin-top:16px">
+            <label class="choice"><input type="checkbox" id="dongYGmail"><span class="box"></span><span class="t"><b>Tôi dùng Gmail đã xác thực ở trên để nhận lịch học, hình thức học và tài liệu</b></span></label>
+            <label class="choice"><input type="checkbox" id="dongYDuLieu"><span class="box"></span><span class="t"><b>Tôi đồng ý để Ban tổ chức sử dụng thông tin trên cho mục đích của chương trình</b><span>Thông tin chỉ dùng cho SICT AI Launchpad 2027 và không chia sẻ cho bên thứ ba.</span></span></label>
+          </div>
+        </section>
+
+        <!-- Gửi -->
+        <section class="card submit" aria-disabled="true">
+          <div class="alert err" id="formErr" role="alert"></div>
+          <button type="submit" class="btn" id="submitBtn">Gửi đăng ký</button>
+          <p class="fine">Bạn có thể đăng ký lại bằng cùng Gmail để sửa thông tin; bản mới sẽ thay bản cũ.</p>
+        </section>
+      </div>
+    </form>
+
+    <!-- Hoàn tất -->
+    <section class="card done" id="done" aria-live="polite">
+      <div class="step"><span class="n">✓</span><h2>Đăng ký thành công</h2></div>
+      <p class="big" id="doneTitle">Hẹn gặp bạn ở buổi AI Talk đầu tiên!</p>
+      <p>Thông tin đã ghi nhận cho Gmail <b class="mono" id="doneEmail"></b>.</p>
+      <div class="kick">
+        <p class="kick-h">Hành trình bắt đầu từ hôm nay. Trước buổi 1, bạn làm 3 việc, khoảng 3 giờ:</p>
+        <ol>
+          <li><b>Chuẩn bị công cụ:</b> cài Antigravity, đăng nhập Gemini, tạo tài khoản Claude. Cả ba đều có bản miễn phí. Sinh viên có thể nhận Google AI Plus miễn phí 1 năm, hạn 31/12/2026.</li>
+          <li><b>Làm 3 ngày đầu cùng Antigravity:</b> đọc Phần 1–7 và làm Ngày 1–3 trong tài liệu <a id="kickDoc" target="_blank" rel="noopener">“30 ngày làm chủ Antigravity”</a>.</li>
+          <li><b>Gửi phiếu <a id="kickForm" target="_blank" rel="noopener">“Tôi đã sẵn sàng”</a></b> kèm ảnh dự án đầu tiên của bạn.</li>
+        </ol>
+        <p class="kick-f">Chưa làm kịp, bạn vẫn được dự; buổi 1 bắt đầu từ chỗ nhiệm vụ này kết thúc. Tuần tới, bạn nhận thêm tài liệu đọc sớm theo mức dùng AI đã chọn.</p>
+      </div>
+      <ul>
+        <li>Lịch học, hình thức học (trực tiếp hoặc online) và học liệu từng buổi sẽ được gửi vào Gmail này.</li>
+        <li>Muốn sửa thông tin, mở lại trang này và đăng ký bằng cùng Gmail.</li>
+        <li>Nhắn bạn cùng lớp đăng ký: chương trình miễn phí cho sinh viên năm cuối.</li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<footer>SICT AI Launchpad 2027 · Trường Công nghệ Thông tin và Truyền thông, Đại học Công nghiệp Hà Nội</footer>
+
+<script>
+/* ===== CẤU HÌNH: thay 2 giá trị dưới đây khi triển khai ===== */
+const CONFIG = {
+  CLIENT_ID: 'DAN_OAUTH_CLIENT_ID_VAO_DAY.apps.googleusercontent.com',
+  API_URL: 'DAN_URL_WEB_APP_APPS_SCRIPT_VAO_DAY',
+  REQUIRE_GMAIL: true,
+  // Link cho nhiệm vụ khởi động trên màn hình đăng ký thành công (để trống thì hiện chữ, không có link)
+  KICKOFF_DOC_URL: '',
+  READY_FORM_URL: '',
+};
+/* ============================================================ */
+
+const OPTIONS = {
+  viTri: ['Backend', 'Frontend', 'Mobile', 'AI Engineer', 'Data Engineer', 'Data Analyst', 'Tester/QA', 'BA', 'Product (PO/PM)', 'DevOps', 'Sale công nghệ / Presales', 'Chưa xác định', 'Khác'],
+  hoTro: [
+    ['Tư vấn hướng nghiệp 1:1', 'Gặp riêng chuyên gia để định hướng nghề nghiệp'],
+    ['Đánh giá trình độ từ chuyên gia', 'Biết mình đang ở đâu so với yêu cầu tuyển dụng'],
+    ['Khóa ngắn hạn bổ trợ xin việc', 'Học sâu một kỹ năng còn thiếu'],
+    ['Tài liệu AI để tự học', 'Bộ tài liệu chọn lọc theo trình độ'],
+    ['Bài toán thực tế cho CV, portfolio', 'Đề bài từ doanh nghiệp để làm sản phẩm thật'],
+  ],
+  chuDe: [
+    ['1. Bản đồ nghề IT 2027', 'Vị trí nào tăng, vị trí nào AI đang thay đổi'],
+    ['2. CV và portfolio thời AI', 'Nhà tuyển dụng thật sự nhìn gì'],
+    ['3. Làm việc cùng AI theo quy trình', 'Code, test, phân tích, viết yêu cầu: nhanh mà vẫn đúng'],
+    ['4. Phỏng vấn khi ai cũng có AI', 'Chứng minh năng lực thật trước nhà tuyển dụng'],
+    ['5. Sản phẩm đầu tiên trong 7 ngày', 'Một dự án mẫu để tự làm tiếp'],
+    ['6. Tự học bằng AI không lệ thuộc', 'Học nhanh và tự kiểm chứng'],
+  ],
+  thietBi: [
+    ['Laptop cá nhân', 'Mang theo được, cài được công cụ'],
+    ['Máy tính dùng chung hoặc mượn', 'Có máy nhưng không chủ động cài đặt'],
+    ['Chỉ có điện thoại', 'Ban tổ chức sẽ gợi ý cách tham gia phù hợp'],
+  ],
+};
+
+const $ = (id) => document.getElementById(id);
+const DEMO = CONFIG.CLIENT_ID.indexOf('DAN_') === 0 || CONFIG.API_URL.indexOf('DAN_') === 0;
+let credential = null, profile = null;
+
+/* ----- Dựng danh sách lựa chọn ----- */
+function choice(type, name, value, title, desc) {
+  const l = document.createElement('label');
+  l.className = 'choice';
+  l.innerHTML = '<input type="' + type + '" name="' + name + '"><span class="box"></span><span class="t"><b></b>' + (desc ? '<span></span>' : '') + '</span>';
+  const input = l.querySelector('input');
+  input.value = value;
+  l.querySelector('b').textContent = title;
+  if (desc) l.querySelector('.t span').textContent = desc;
+  return l;
+}
+OPTIONS.viTri.forEach((v) => $('viTriList').appendChild(choice('radio', 'viTri', v, v)));
+OPTIONS.hoTro.forEach(([v, d]) => $('hoTroList').appendChild(choice('checkbox', 'hoTro', v, v, d)));
+OPTIONS.chuDe.forEach(([v, d]) => $('chuDeList').appendChild(choice('checkbox', 'chuDe', v, v, d)));
+OPTIONS.thietBi.forEach(([v, d]) => $('thietBiList').appendChild(choice('radio', 'thietBi', v, v, d)));
+
+function limitGroup(name, max, counterId) {
+  const boxes = Array.from(document.querySelectorAll('input[name="' + name + '"]'));
+  const update = () => {
+    const n = boxes.filter((b) => b.checked).length;
+    boxes.forEach((b) => {
+      const off = !b.checked && n >= max;
+      b.disabled = off;
+      b.closest('.choice').classList.toggle('dim', off);
+    });
+    $(counterId).textContent = 'Đã chọn ' + n + '/' + max;
+  };
+  boxes.forEach((b) => b.addEventListener('change', update));
+  update();
+}
+limitGroup('hoTro', 3, 'hoTroCount');
+limitGroup('chuDe', 3, 'chuDeCount');
+
+document.querySelectorAll('input[name="viTri"]').forEach((r) => r.addEventListener('change', () => {
+  $('viTriKhacWrap').hidden = r.value !== 'Khác' || !r.checked;
+}));
+
+/* ----- Đăng nhập Google ----- */
+function decodeJwt(token) {
+  const part = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+  const bin = atob(part + '==='.slice((part.length + 3) % 4));
+  const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+function showError(id, msg) { const e = $(id); e.textContent = msg; e.classList.toggle('on', !!msg); }
+
+function setSignedIn(p, token) {
+  if (CONFIG.REQUIRE_GMAIL && !/@gmail\.com$/i.test(p.email)) {
+    showError('loginErr', 'Tài khoản ' + p.email + ' không phải Gmail cá nhân. Vui lòng đăng nhập bằng tài khoản có đuôi @gmail.com.');
+    return;
+  }
+  if (p.email_verified === false) {
+    showError('loginErr', 'Email của tài khoản này chưa được Google xác minh.');
+    return;
+  }
+  credential = token; profile = p;
+  showError('loginErr', '');
+  $('whoName').textContent = p.name || '';
+  $('whoEmail').textContent = p.email;
+  if (p.picture) { $('whoPic').src = p.picture; $('whoPic').hidden = false; } else { $('whoPic').hidden = true; }
+  $('who').classList.add('on');
+  $('gbtn').hidden = true; $('demoLogin').hidden = true;
+  $('email').value = p.email;
+  if (!$('hoTen').value && p.name) $('hoTen').value = p.name;
+  document.querySelectorAll('[aria-disabled]').forEach((s) => s.setAttribute('aria-disabled', 'false'));
+  $('secForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function signOut() {
+  credential = null; profile = null;
+  $('who').classList.remove('on');
+  $('email').value = '';
+  document.querySelectorAll('[aria-disabled]').forEach((s) => s.setAttribute('aria-disabled', 'true'));
+  if (DEMO) { $('demoLogin').hidden = false; return; }
+  $('gbtn').hidden = false;
+  if (window.google && google.accounts) google.accounts.id.disableAutoSelect();
+}
+$('switchAcc').addEventListener('click', signOut);
+
+function onCredential(resp) {
+  try { setSignedIn(decodeJwt(resp.credential), resp.credential); }
+  catch (e) { showError('loginErr', 'Không đọc được thông tin đăng nhập. Vui lòng thử lại.'); }
+}
+
+function initGoogle() {
+  if (DEMO) return;
+  if (!(window.google && google.accounts && google.accounts.id)) { setTimeout(initGoogle, 200); return; }
+  google.accounts.id.initialize({ client_id: CONFIG.CLIENT_ID, callback: onCredential, ux_mode: 'popup', auto_select: false, itp_support: true });
+  google.accounts.id.renderButton($('gbtn'), { type: 'standard', theme: 'filled_blue', size: 'large', text: 'signin_with', shape: 'pill', locale: 'vi', width: 300 });
+}
+
+if (DEMO) {
+  $('demoFlag').classList.add('on');
+  $('demoLogin').hidden = false;
+  $('demoLogin').addEventListener('click', () => setSignedIn({ email: 'sinhvien.demo@gmail.com', name: 'Nguyễn Văn An', email_verified: true }, 'demo'));
+} else {
+  window.addEventListener('load', initGoogle);
+}
+
+/* ----- Cảnh báo trình duyệt nhúng (Google chặn đăng nhập trong webview) ----- */
+if (/FBAN|FBAV|FB_IAB|Instagram|Zalo|Line\/|TikTok|musical_ly|; wv\)/i.test(navigator.userAgent)) {
+  $('inApp').classList.add('on');
+}
+$('copyLink').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(location.href.split('#')[0]); $('copyLink').textContent = 'Đã sao chép, hãy dán vào Chrome hoặc Safari'; }
+  catch (e) { $('copyLink').textContent = location.href.split('#')[0]; }
+});
+
+/* ----- Số người đã đăng ký ----- */
+if (!DEMO) {
+  fetch(CONFIG.API_URL).then((r) => r.json()).then((d) => {
+    if (d && typeof d.count === 'number' && d.count > 0) { $('count').textContent = 'Đã có ' + d.count + ' bạn đăng ký'; $('count').hidden = false; }
+    if (d && d.open === false) { showError('loginErr', 'Cổng đăng ký đã đóng. Cảm ơn bạn đã quan tâm.'); }
+  }).catch(() => {});
+}
+
+/* ----- Gửi đăng ký ----- */
+function val(name) { const el = document.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ''; }
+function vals(name) { return Array.from(document.querySelectorAll('input[name="' + name + '"]:checked')).map((e) => e.value); }
+
+function collect() {
+  return {
+    hoTen: $('hoTen').value.trim(), maSV: $('maSV').value.trim(), lop: $('lop').value.trim(), khoa: $('khoa').value,
+    mucAI: val('mucAI'), link: $('link').value.trim(), viecGanNhat: $('viecGanNhat').value.trim(),
+    viTri: val('viTri'), viTriKhac: $('viTriKhac').value.trim(), congTy: $('congTy').value.trim(),
+    hoTro: vals('hoTro'), moTa: $('moTa').value.trim(), chuDe: vals('chuDe'), thietBi: val('thietBi'),
+    dongYGmail: $('dongYGmail').checked, dongYDuLieu: $('dongYDuLieu').checked,
+  };
+}
+
+function check(a) {
+  if (!a.hoTen) return ['hoTen', 'Vui lòng nhập họ và tên.'];
+  if (!/^[0-9A-Za-z]{6,15}$/.test(a.maSV)) return ['maSV', 'Mã sinh viên chưa đúng định dạng.'];
+  if (!a.lop) return ['lop', 'Vui lòng nhập lớp.'];
+  if (!a.khoa) return ['khoa', 'Vui lòng chọn khoa.'];
+  if (!a.mucAI) return ['h3', 'Vui lòng chọn mức dùng AI.'];
+  if (a.link && !/^https?:\/\//i.test(a.link)) return ['link', 'Link cần bắt đầu bằng http:// hoặc https://'];
+  if (!a.viTri) return ['h4', 'Vui lòng chọn vị trí muốn ứng tuyển.'];
+  if (a.viTri === 'Khác' && !a.viTriKhac) return ['viTriKhac', 'Vui lòng ghi rõ vị trí khác.'];
+  if (a.hoTro.length < 1) return ['h5', 'Vui lòng chọn ít nhất 1 nhu cầu hỗ trợ.'];
+  if (a.chuDe.length !== 3) return ['h6', 'Vui lòng chọn đúng 3 chủ đề.'];
+  if (!a.thietBi) return ['h7', 'Vui lòng chọn thiết bị học.'];
+  if (!a.dongYGmail || !a.dongYDuLieu) return ['dongYGmail', 'Vui lòng xác nhận hai mục ở phần 07.'];
+  return null;
+}
+
+$('form').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  showError('formErr', '');
+  if (!credential) { showError('loginErr', 'Vui lòng đăng nhập Google ở bước 01.'); $('secLogin').scrollIntoView({ behavior: 'smooth' }); return; }
+  if (!DEMO && profile.exp && profile.exp * 1000 < Date.now() + 60000) {
+    signOut();
+    showError('loginErr', 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại rồi bấm Gửi; thông tin bạn đã nhập vẫn được giữ.');
+    $('secLogin').scrollIntoView({ behavior: 'smooth' });
+    return;
+  }
+  const a = collect();
+  const bad = check(a);
+  if (bad) { showError('formErr', bad[1]); const el = $(bad[0]); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (el.focus) el.focus({ preventScroll: true }); } return; }
+
+  const btn = $('submitBtn');
+  btn.disabled = true; btn.textContent = 'Đang gửi...';
+  try {
+    let res;
+    if (DEMO) {
+      await new Promise((r) => setTimeout(r, 600));
+      res = { ok: true, updated: false, email: profile.email };
+    } else {
+      const r = await fetch(CONFIG.API_URL, { method: 'POST', body: JSON.stringify({ credential: credential, answers: a }) });
+      res = await r.json();
+    }
+    if (!res.ok) throw new Error(res.error || 'Không gửi được đăng ký.');
+    $('form').hidden = true; $('secLogin').hidden = true;
+    $('doneEmail').textContent = res.email || profile.email;
+    $('doneTitle').textContent = res.updated ? 'Đã cập nhật thông tin đăng ký của bạn.' : 'Hẹn gặp bạn ở buổi AI Talk đầu tiên!';
+    if (/^https?:\/\//.test(CONFIG.KICKOFF_DOC_URL)) $('kickDoc').href = CONFIG.KICKOFF_DOC_URL;
+    if (/^https?:\/\//.test(CONFIG.READY_FORM_URL)) $('kickForm').href = CONFIG.READY_FORM_URL;
+    $('done').classList.add('on');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (e) {
+    showError('formErr', e.message + ' Nếu lỗi lặp lại, hãy thử đăng nhập lại hoặc dùng mạng khác.');
+  } finally {
+    btn.disabled = false; btn.textContent = 'Gửi đăng ký';
+  }
+});
+</script>
+</body>
+</html>
